@@ -39,13 +39,13 @@ param(
 $ErrorActionPreference = "Stop"
 
 # Fixed targets: this script only ever touches this service.
-$ExpectedProject = "itp-agentspace"
-$Region          = "us-central1"
+$ExpectedProject = "itp-ai-garage-space"
+$Region          = "asia-south1"
 $Service         = "trebol-poc-app"
 $StateFile       = Join-Path $PSScriptRoot "loadtest-baseline.json"
 
 # Documented normal values (infra/terraform/cloudrun.tf), used if no baseline was saved.
-$Defaults = @{ min = 0; max = 10; concurrency = 80; cpu = "1"; memory = "1Gi"; throttling = $true }
+$Defaults = @{ min = 0; max = 30; concurrency = 10; cpu = "2"; memory = "2Gi"; throttling = $true }
 
 function Invoke-Gcloud {
     $out = & gcloud.cmd @args

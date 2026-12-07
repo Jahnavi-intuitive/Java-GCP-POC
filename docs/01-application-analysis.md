@@ -231,7 +231,7 @@ Only files under `src/test` were changed; no production code was modified. A uni
 
 | | **dev** | **prod** |
 |---|---|---|
-| Runs on | developer laptop | Google Cloud (Cloud Run + Cloud SQL), project `itp-agentspace` |
+| Runs on | developer laptop | Google Cloud (Cloud Run + Cloud SQL), project `itp-ai-garage-space` |
 | Spring profile | default, or `prod` with MySQL through docker-compose | `prod` |
 | Database | H2 in memory, or MySQL through docker-compose | managed MySQL 8.0, SSL required, private network only |
 | Secrets | local `.env` file, never committed | Secret Manager |

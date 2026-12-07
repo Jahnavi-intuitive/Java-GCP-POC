@@ -13,7 +13,7 @@ terraform {
   }
 
   backend "gcs" {
-    bucket = "trebol-poc-tfstate-itp-agentspace"
+    bucket = "trebol-poc-tfstate-itp-ai-garage-space"
     prefix = "trebol/prod"
   }
 }

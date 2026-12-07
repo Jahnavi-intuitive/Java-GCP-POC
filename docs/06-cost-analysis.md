@@ -21,7 +21,7 @@ The company limit for this POC is under **USD 50 per month**, in a project share
 
 These are estimates from Google's published list prices and the live configuration, not billing data; check the Billing console for actuals. Assumed usage: stack up 5 hours a day, 22 weekdays = 110 hours a month.
 
-| Rate used (us-central1) | Price |
+| Rate used (us-central1 list price; asia-south1 Cloud Run is the same pricing tier, Cloud SQL about 2 percent higher by regional index) | Price |
 |---|---|
 | Cloud Run request-based CPU, active / idle | USD 0.000024 / 0.0000025 per vCPU-second |
 | Cloud Run request-based memory | USD 0.0000025 per GiB-second |
