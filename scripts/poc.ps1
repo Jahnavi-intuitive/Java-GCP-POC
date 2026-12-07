@@ -7,9 +7,8 @@ param(
 $ErrorActionPreference = "Stop"
 
 # Fixed targets: this script only ever touches these resources.
-$ExpectedProject  = "itp-agentspace"
-$Region           = "us-central1"
-$DbInstance       = "trebol-poc-db-c124"
+$ExpectedProject  = "itp-ai-garage-space"
+$Region           = "asia-south1"
 $Service          = "trebol-poc-app"
 $UpMinInstances   = 2
 $DownMinInstances = 0
@@ -83,6 +82,11 @@ function Test-Health {
         Write-Host "Health check FAILED: $($_.Exception.Message)"
     }
 }
+
+# The Cloud SQL name has a random suffix, so look it up by its fixed prefix.
+$DbInstance = (Invoke-Gcloud sql instances list --filter="name~^trebol-poc-db-" --format="value(name)" | Select-Object -First 1)
+if (-not $DbInstance) { throw "No Cloud SQL instance named trebol-poc-db-* in project $ExpectedProject." }
+$DbInstance = $DbInstance.Trim()
 
 switch ($Action) {
     "status" {

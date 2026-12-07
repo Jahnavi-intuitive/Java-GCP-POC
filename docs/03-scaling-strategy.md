@@ -51,7 +51,7 @@ Each instance keeps a connection pool (default 10). At 50 to 60 instances that i
 | Upgrade the database tier, reduce pool size | Keeps the database from becoming the bottleneck | Defined in the load-ready profile; not applied (cost) |
 | Lower concurrency | Scales out earlier on request count | Applied (concurrency 10); 19 instances at 1,000 req/s |
 | 2 vCPU instances | Fewer, larger instances | Applied (2 vCPU / 2 GiB) |
-| Cloud Run CPU quota increase for `us-central1` | Required for around 60 instances in a shared project | Status unknown |
+| Cloud Run CPU quota increase for `asia-south1` | Required for around 60 instances in a shared project | Status unknown |
 
 Apply the profile on demand with:
 `terraform apply -var-file=profiles/load-ready.tfvars`, then set the minimum with `gcloud run services update trebol-poc-app --min-instances <n>`. Terraform deliberately ignores the minimum so it does not fight `scripts/poc.ps1`.

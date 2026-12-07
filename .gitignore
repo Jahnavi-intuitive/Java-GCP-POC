@@ -1,3 +1,5 @@
 *.log
 target/
 scripts/loadtest-baseline.json
+
+loadtest/jmeter/results/

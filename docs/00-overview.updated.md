@@ -8,7 +8,7 @@ The existing Spring Boot e-commerce backend was containerised and deployed on Go
 flowchart LR
   U[Client / evaluator] -->|HTTPS + Google identity token| CR
 
-  subgraph GCP["GCP project itp-agentspace (us-central1)"]
+  subgraph GCP["GCP project itp-ai-garage-space (asia-south1, Mumbai)"]
     CR["Cloud Run service<br/>trebol-poc-app<br/>min 2 / max 30 instances<br/>2 vCPU, 2 GiB, concurrency 10<br/>startup + liveness probes"]
     SM[("Secret Manager<br/>db password, JWT secret,<br/>admin password hash")]
     AR[("Artifact Registry<br/>trebol-poc")]
@@ -63,7 +63,7 @@ Key design points:
 | Environment | Where | Purpose |
 |---|---|---|
 | dev | Developer laptop, `docker compose` | Build and verify the container, Flyway migrations and actuator probes locally |
-| prod | GCP project `itp-agentspace` | The only cloud environment, to keep cost under the USD 50/month limit |
+| prod | GCP project `itp-ai-garage-space` | The only cloud environment, to keep cost under the USD 50/month limit |
 
 ## 5. Operating the stack (cost control)
 

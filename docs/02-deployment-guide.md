@@ -6,14 +6,14 @@ All commands are for Windows PowerShell. If scripts are blocked, run `Set-Execut
 
 | Tool | Used for |
 |---|---|
-| Google Cloud CLI (`gcloud`), logged in with access to project `itp-agentspace` | Cloud operations and identity tokens |
+| Google Cloud CLI (`gcloud`), logged in with access to project `itp-ai-garage-space` | Cloud operations and identity tokens |
 | Terraform 1.6 or newer | Infrastructure |
 | Docker Desktop | Local `docker compose` and the k6 image |
 | Git and a GitHub account with the repository | Source and CI/CD |
 
 ## 2. One-time bootstrap
 
-1. Create a Cloud Storage bucket for the Terraform state (`trebol-poc-tfstate-itp-agentspace`) with versioning enabled. Terraform stores its state here (`prefix trebol/prod`).
+1. Create a Cloud Storage bucket for the Terraform state (`trebol-poc-tfstate-itp-ai-garage-space`) with versioning enabled. Terraform stores its state here (`prefix trebol/prod`).
 2. Create `infra/terraform/terraform.tfvars` (git-ignored) with `project_id` and `image` (the image tag to deploy first). Never commit this file.
 3. From `infra/terraform`: `terraform init`, then `terraform plan`, then `terraform apply`.
 
@@ -56,7 +56,7 @@ Changes that touch only `docs/`, `infra/`, `loadtest/`, `scripts/`, `.github/` o
 .\scripts\poc.ps1 down     # Cloud Run min 0, database stopped
 ```
 
-The script refuses to run against any project other than `itp-agentspace`.
+The script refuses to run against any project other than `itp-ai-garage-space`.
 
 ## 6. Calling the private service
 
@@ -76,7 +76,7 @@ The organisation's domain-restricted-sharing policy rejects granting `allUsers` 
 ## 8. Rollback and recovery
 
 - **Automatic:** the deploy workflow restores the previous revision if the smoke test or bake check fails.
-- **Manual:** `gcloud run services update-traffic trebol-poc-app --region us-central1 --to-revisions <previous-revision>=100`.
+- **Manual:** `gcloud run services update-traffic trebol-poc-app --region asia-south1 --to-revisions <previous-revision>=100`.
 - After a rollback, traffic stays pinned to the old revision until the next successful deploy.
 
 ## 9. Teardown
